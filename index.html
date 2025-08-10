@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurameter: An Interactive Pitch Deck - Detailed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB; /* Light Gray */
+            color: #1F2937; /* Dark Gray */
+        }
+       .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+           .chart-container {
+                height: 300px;
+            }
+        }
+       .glassmorphism {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+       .nav-link {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+       .nav-link:hover {
+            color: #6D28D9; /* Violet-700 */
+            transform: translateY(-2px);
+        }
+       .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+       .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+       .feature-card {
+            transition: all 0.3s ease-in-out;
+            background-color: white;
+            border: 1px solid #E5E7EB; /* Gray-200 */
+        }
+       .feature-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+       .flywheel-item {
+            transition: all 0.3s ease;
+        }
+       .flywheel-item:hover {
+            transform: scale(1.1);
+            background-color: #6D28D9; /* Violet-700 */
+            color: white;
+        }
+       .flywheel-item:hover .flywheel-icon {
+            filter: brightness(0) invert(1); /* Invert icon color on hover */
+        }
+       .persona-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: white;
+            border: 1px solid #E5E7EB;
+        }
+       .persona-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+       
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">
+                <span class="text-violet-700">Aura</span>meter
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#problem" class="nav-link text-gray-600">The Problem</a>
+                <a href="#solution" class="nav-link text-gray-600">Our Solution</a>
+                <a href="#features" class="nav-link text-gray-600">How It Works</a>
+                <a href="#market" class="nav-link text-gray-600">Market Opportunity</a>
+                <a href="#traction" class="nav-link text-gray-600">Traction & Growth</a>
+                <a href="#business-model" class="nav-link text-gray-600">Business Model</a>
+                <a href="#investment" class="nav-link text-gray-600">The Ask</a>
+                <a href="#team" class="nav-link text-gray-600">Vision & Team</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#problem" class="block py-2 px-6 text-sm text-gray-600 hover:bg-gray-200">The Problem</a>
+            <a href="#solution" class="block py-2 px-6 text-sm text-gray-600 hover:bg-gray-200">Our Solution</a>
+            <a href="#features" class="block py-2 px-6 text-sm text-gray-600 hover:bg-gray-200">How It Works</a>
+            <a href="#market" class="block py-2 px-6 text-sm text-gray-600 hover:bg-gray-200">Market Opportunity</a>
+            <a href="#traction" class="block py-2 px-6 text-sm text-gray-600 hover:bg-gray-200">Traction & Growth</a>
+            <a href="#business-model" class="block py-2 px-6 text-sm text-gray-600 hover:bg-gray-200">Business Model</a>
+            <a href="#investment" class="block py-2 px-6 text-sm text-gray-600 hover:bg-gray-200">The Ask</a>
+            <a href="#team" class="block py-2 px-6 text-sm text-gray-600 hover:bg-gray-200">Vision & Team</a>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <section id="hero" class="min-h-screen flex items-center bg-gradient-to-br from-violet-50 to-purple-100">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-gray-800 mb-4 leading-tight">
+                    <span class="text-violet-700">Aurameter:</span> The Future of Social Media 
+                </h1>
+                <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto mb-8">
+                    A pioneering AI-driven, gamified social platform crafted to cultivate genuine interactions and foster emotional intelligence in the digital age.
+                </p>
+                <a href="#problem" class="bg-violet-700 text-white font-bold py-3 px-8 rounded-full hover:bg-violet-800 transition duration-300 transform hover:scale-105 shadow-lg">
+                    Explore Our Vision
+                </a>
+            </div>
+        </section>
+
+        <section id="problem" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Social Media Disconnect for Gen Z</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                        Social media, once a space for real connection, has devolved into an endless loop of scrolling, comparison, and superficial engagement, causing widespread dissatisfaction and emotional burnout.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="stat-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="text-violet-600 text-4xl mb-4">🌪️</div>
+                        <h3 class="text-xl font-semibold mb-2">Cluttered & Toxic Environments</h3>
+                        <p class="text-gray-600 text-sm">
+                            Noisy feeds and overwhelming content make it hard for Gen Z to find meaningful interactions, leading to wasted time and mental fatigue.
+                        </p>
+                    </div>
+                    <div class="stat-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="text-violet-600 text-4xl mb-4">🎭</div>
+                        <h3 class="text-xl font-semibold mb-2">Authenticity Crisis</h3>
+                        <p class="text-gray-600 text-sm">
+                            Users struggle to show their true selves amidst filtered realities and vanity metrics, resulting in inauthentic interactions and a pervasive lack of trust.
+                        </p>
+                    </div>
+                    <div class="stat-card bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                        <div class="text-violet-600 text-4xl mb-4">🚶‍♂️</div>
+                        <h3 class="text-xl font-semibold mb-2">Growing Disengagement</h3>
+                        <p class="text-gray-600 text-sm">
+                            The shift from genuine connections to likes and followers causes users to feel isolated, leading to declining engagement and a loss of community.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-16 text-center bg-violet-100 p-8 rounded-2xl max-w-4xl mx-auto shadow-inner">
+                    <p class="text-2xl md:text-4xl font-bold text-violet-800">
+                        <span class="animated-counter" data-target="55">0</span>%
+                    </p>
+                    <p class="text-lg text-violet-700 mt-2">
+                        of Indian Gen Z report mainstream social platforms worsen their anxiety, highlighting a critical need for change.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Aurameter: Redefining Social Connection</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                        Aurameter is designed for authentic interactions and emotional intelligence, gamified to resonate with the Gen Z spirit. For this generation,  AURA becomes lifestyle , they care about their AURA. For them 'aura' is status, identity, and value.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-8 rounded-xl border border-gray-200 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-violet-700 text-5xl mb-4">✨</div>
+                        <h3 class="text-2xl font-bold text-violet-700 mb-4">AI-Powered Aura & Stories</h3>
+                        <p class="text-gray-600">
+                            Experience personalized interactions with AI-driven positive compliments and instant aura scoring that reflects your unique vibe. Our story-only format fosters authentic, ephemeral sharing.
+                        </p>
+                    </div>
+                    <div class="p-8 rounded-xl border border-gray-200 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-violet-700 text-5xl mb-4">🎮</div>
+                        <h3 class="text-2xl font-bold text-violet-700 mb-4">Gamified Engagement That Sticks</h3>
+                        <p class="text-gray-600">
+                            Earn AuraPoints from daily actions. Our unique "Aura decay" mechanism keeps the experience dynamic, incentivizing conscious, rewarding growth over passive scrolling.
+                        </p>
+                    </div>
+                    <div class="p-8 rounded-xl border border-gray-200 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-violet-700 text-5xl mb-4">🎁</div>
+                        <h3 class="text-2xl font-bold text-violet-700 mb-4">Reward-Ready Ecosystem</h3>
+                        <p class="text-gray-600">
+                            We're building a powerful rewards layer where users can redeem AuraPoints for brand offers, digital perks, and exclusive content, turning interaction into tangible real-world value.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">How Aurameter Works: Key Features & Mechanics</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                        A suite of interconnected features designed to foster authenticity, positivity, and holistic well-being, translating our vision into a tangible user experience.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="text-violet-600 text-3xl flex-shrink-0">🧠</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">01. Aura AI</h4>
+                            <p class="text-gray-600 text-sm">
+                                Our AURA AI analyzes user stories and actions to generate a real-time Aura Score, providing personalized insights into their digital presence.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-card p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="text-violet-600 text-3xl flex-shrink-0">💬</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">02. Compliment Generator</h4>
+                            <p class="text-gray-600 text-sm">
+                                Leveraging Machine Learning, this feature delivers positive, confidence-boosting compliments, fostering a supportive and uplifting community environment.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-card p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="text-violet-600 text-3xl flex-shrink-0">🌟</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">03. AuraPoints System</h4>
+                            <p class="text-gray-600 text-sm">
+                                Users earn points for every positive action. Crucially, points decay without engagement, ensuring continuous, mindful participation and preventing passive consumption.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-card p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="text-violet-600 text-3xl flex-shrink-0">🤝</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">04. Authentic Connections Only</h4>
+                            <p class="text-gray-600 text-sm">
+                                Chat functionality unlocks only after mutual following, ensuring safe, intentional interactions and significantly reducing unwanted or superficial engagement.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-card p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="text-violet-600 text-3xl flex-shrink-0">🧘‍♀️</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">05. Play Mindful, Stay Aligned</h4>
+                            <p class="text-gray-600 text-sm">
+                                Relax with a curated selection of mindful mini-games designed specifically for Gen Z to emotionally recharge and enhance cognitive well-being.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="feature-card p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="text-violet-600 text-3xl flex-shrink-0">🏃‍♀️</div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">06. Move to Boost Your Aura</h4>
+                            <p class="text-gray-600 text-sm">
+                                Sync your daily steps to grow your aura, seamlessly integrating physical activity and rewarding wellness with digital positivity and progress.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">A Massive & Untapped Market Opportunity</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                        Aurameter is uniquely positioned to become the go-to personal social platform for India’s vast, 
+                        digitally native Gen-Z — a space designed entirely around their way of connecting, expressing, and being recognized, without the noise and pressures of mainstream social media.                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="text-center md:text-left">
+                        <h3 class="text-2xl font-bold mb-4">The Dominant Gen Z Wave in India</h3>
+                        <p class="text-gray-600 mb-6">
+                            India's digital landscape is rapidly evolving, with Gen Z forming a significant and influential demographic. This generation actively seeks platforms that offer genuine connection and personal growth, moving away from superficial interactions.
+                        </p>
+                        <div class="flex flex-col space-y-4">
+                            <div class="bg-violet-100 p-4 rounded-lg shadow-sm">
+                                <p class="text-3xl font-bold text-violet-800"><span class="animated-counter" data-target="377">0</span>M+</p>
+                                <p class="text-md text-violet-700">Gen Z Users in India</p>
+                            </div>
+                            <div class="bg-gray-100 p-4 rounded-lg shadow-sm">
+                                <p class="text-3xl font-bold text-gray-800"><span class="animated-counter" data-target="491">0</span>M+</p>
+                                <p class="text-md text-gray-600">Total Social Media Users in India</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-center md:text-left">Competitive Landscape: Our Unique Edge</h3>
+                        <p class="text-gray-600 mb-6 text-center md:text-left">
+                            While existing "social" apps address parts of the problem, Aurameter uniquely combines authentic emotional connection validation with gamified interactivity, offering a holistic , rewarding  solution.
+                        </p>
+                        <div class="chart-container h-80 md:h-96">
+                            <canvas id="competitorChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="traction" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Early Traction & User Validation</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                        Our initial metrics demonstrate strong product-market fit and enthusiastic user engagement, validating the core concept of 'aurafarming'.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl mb-16 border border-gray-200">
+                    <h3 class="text-2xl font-bold text-center mb-8 text-violet-700">Key Performance Indicators</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                        <div>
+                            <p class="text-4xl font-bold text-violet-700"><span class="animated-counter" data-target="150">0</span>+</p>
+                            <p class="text-gray-600 text-sm">Monthly Active Users</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-violet-700"><span class="animated-counter" data-target="450">0</span>+</p>
+                            <p class="text-gray-600 text-sm">Aura Ai unique logins </p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-violet-700"><span class="animated-counter" data-target="3600">0</span>+</p>
+                            <p class="text-gray-600 text-sm">Images Analyzed by Aura AI</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-violet-700"><span class="animated-counter" data-target="100">0</span>+</p>
+                            <p class="text-gray-600 text-sm">Aura Cards Shared Organically</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-violet-700"><span class="animated-counter" data-target="10">0</span>+</p>
+                            <p class="text-gray-600 text-sm">Brands Onboarded for Collaboration</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Understanding Our Users: The 'Aurafarmers'</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                        Gen Z embraces 'aurafarming' as a lifestyle – a journey of knowing, growing, and showing their unique vibe. Our personas reflect this diverse motivation.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="persona-card p-6 rounded-xl shadow-md">
+                        <h4 class="font-bold text-xl text-violet-700 mb-2">Aditi (20) - The Authentic Seeker</h4>
+                        <p class="text-gray-600 text-sm">
+                            A college student who dislikes superficial grids and craves emotional depth. She thrives on leaderboards and AuraPoint streaks, seeing her aura as her identity and purpose.
+                        </p>
+                    </div>
+                    <div class="persona-card p-6 rounded-xl shadow-md">
+                        <h4 class="font-bold text-xl text-violet-700 mb-2">Ravi (22) - The Goal-Oriented Grower</h4>
+                        <p class="text-gray-600 text-sm">
+                            An MBA student frustrated by wasted time on reels. He actively engages in positive aura battles, sets daily goals, and shares his aura as a status symbol.
+                        </p>
+                    </div>
+                    <div class="persona-card p-6 rounded-xl shadow-md">
+                        <h4 class="font-bold text-xl text-violet-700 mb-2">Isha (19) - The Mindful Wellness Enthusiast</h4>
+                        <p class="text-gray-600 text-sm">
+                            A college student who values daily aura checks and kind compliments. She uses the step tracker for rewards and enjoys mindful games, integrating wellness with social interaction.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Go-To-Market Flywheel: Organic Hyper-Growth</h3>
+                        <p class="text-gray-600 mb-6">
+                            Our GTM strategy is a self-reinforcing system designed for rapid, cost-effective Gen Z adoption through organic influence, gamified growth, and hyperlocal rollout.
+                        </p>
+                        <div class="relative w-full max-w-md mx-auto aspect-square">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-28 h-28 bg-violet-700 rounded-full flex items-center justify-center text-white font-bold text-xl text-center p-2 leading-tight">
+                                    Organic <br> Growth
+                                </div>
+                            </div>
+                            <div class="flywheel-item absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-2 text-center border border-gray-200">
+                                <span class="text-4xl mb-1 flywheel-icon">🎓</span>
+                                <span class="text-xs font-semibold">Campus Fests/ceo Network</span>
+                            </div>
+                            <div class="flywheel-item absolute top-6 left-[95%] -translate-x-1/2 -translate-y-1/2 
+            w-36 h-36 bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-2 
+            text-center border border-gray-200 z-20">
+  <span class="text-4xl mb-1 flywheel-icon">🎓</span>
+  <span class="text-xs font-semibold">College Leaderboards</span>
+</div>
+                            <div class="flywheel-item absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 w-36 h-36 bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-2 text-center border border-gray-200">
+                                <span class="text-4xl mb-1 flywheel-icon">📢</span>
+                                <span class="text-xs font-semibold">Influencer & UGC Campaigns</span>
+                            </div>
+                            <div class="flywheel-item absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-36 h-36 bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-2 text-center border border-gray-200">
+                                <span class="text-4xl mb-1 flywheel-icon">🏆</span>
+                                <span class="text-xs font-semibold">Monthly 50K Contests</span>
+                            </div>
+                            <div class="flywheel-item absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 w-36 h-36 bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-2 text-center border border-gray-200">
+                                <span class="text-4xl mb-1 flywheel-icon">🔄</span>
+                                <span class="text-xs font-semibold">Gamified Referral Loops</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Ambitious User Growth Projections</h3>
+                        <p class="text-gray-600 mb-6">
+                            Our strategic rollout, starting October, targets aggressive user acquisition, leveraging our GTM flywheel to achieve significant scale.
+                        </p>
+                        <div class="chart-container h-80 md:h-96">
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                        <div class="mt-8 bg-violet-50 p-6 rounded-lg shadow-inner">
+                            <p class="text-lg font-semibold text-violet-800">
+                                <span class="text-2xl font-bold">10,000 users</span> targeted in the first 3 months (post-October launch).
+                            </p>
+                            <p class="text-lg font-semibold text-violet-800 mt-2">
+                                Escalating to <span class="text-2xl font-bold">250,000 users (2.5 Lakhs)</span> by year from October launch.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gtm-summary" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-200 mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">GTM Summary</h2>
+                    <p class="text-gray-600 mb-6">
+                        <strong>Campus‑first, referral‑powered launch.</strong> We aim to acquire 10,000 users in the first 3 months and scale to 250,000 users by year‑end from our October launch.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Campus CEO program &amp; college fest activations</li>
+                        <li>Micro‑influencers &amp; UGC (reels + stories)</li>
+                        <li>Gamified referral loops &amp; monthly contests (₹50K prize)</li>
+                        <li>Brand co‑promotions &amp; redeemable offers</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-200 mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">GTM: Oct Launch (90‑day plan)</h2>
+                    <p class="text-gray-600 mb-6">Goal: Acquire 10k users by end of Dec.</p>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Key Initiatives</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                                <li>Campus CEO program: recruit 50 reps; incentive per 100 verified signups.</li>
+                                <li>Monthly ₹50K contest (Oct, Nov, Dec): share Aura Card + tag + invite = entry.</li>
+                                <li>Campus fests + popups: QR signups, demos, merch.</li>
+                                <li>Influencer seeding: 30 micro‑influencers with referral codes.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">KPIs</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600">
+                                <li>Oct: 3,000 new signups</li>
+                                <li>Nov: 3,000 new signups</li>
+                                <li>Dec: 4,000 new signups</li>
+                                <li>Cumulative: 10,000</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-200 mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">GTM: Year‑end Scale (math & scenario)</h2>
+                    <p class="text-gray-600 mb-2">From 10k → 250k users (scaling assumptions).</p>
+                    <div class="space-y-4 text-gray-600">
+                        <p><strong>Scenario A (phased)</strong> — net adds (next 9 months): 15k, 20k, 25k ×7 → net adds 210k → + initial 10k = 220k. To reach 250k, increase some months to 30k or add paid brand pushes.</p>
+                     
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-200 mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Contest & Referral Mechanics</h2>
+                    <p class="text-gray-600 mb-2">Monthly ₹50K contest (first 3 months).</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                        <li>Prize example: 1st ₹25k, 2nd ₹10k, 3rd ₹5k, 5×₹2k, vouchers.</li>
+                        <li>Entry: share Aura Card on story + tag + invite link → deep link install → signup with ref code.</li>
+                        <li>Referral loop: bonus AuraPoints + leaderboard recognition; escalate rewards as invites grow.</li>
+                        <li>Fraud prevention: verified actions & redemption checks.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="business-model" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Sustainable Growth & Value Creation: Our Business Model</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                        Aurameter integrates real-world rewards, strategic brand collaborations, and flexible subscription tiers to ensure diversified and sustainable revenue streams.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-8 rounded-xl border border-gray-200 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-violet-700 text-5xl mb-4">💰</div>
+                        <h3 class="text-2xl font-bold text-violet-700 mb-4">Real-World Rewards</h3>
+                        <p class="text-gray-600">
+                            Users earn tangible rewards by accumulating AuraPoints, which can be redeemed for brand offers, making engagement directly valuable.
+                        </p>
+                    </div>
+                    <div class="p-8 rounded-xl border border-gray-200 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-violet-700 text-5xl mb-4">🤝</div>
+                        <h3 class="text-2xl font-bold text-violet-700 mb-4">Strategic Brand Partnerships</h3>
+                        <p class="text-gray-600">
+                            We offer brands direct access to a highly engaged, "pure Gen Z friendly audience" through sponsored rewards and in-app integrations, driving mutual value.
+                        </p>
+                    </div>
+                    <div class="p-8 rounded-xl border border-gray-200 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-violet-700 text-5xl mb-4">💎</div>
+                        <h3 class="text-2xl font-bold text-violet-700 mb-4">Flexible Subscription Tiers</h3>
+                        <p class="text-gray-600">
+                            Multiple personalized plans allow users to choose benefits that suit their lifestyle and engagement level, providing a recurring revenue stream.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-16 text-center bg-violet-100 p-8 rounded-2xl max-w-4xl mx-auto shadow-inner">
+                    <p class="text-lg text-violet-700">
+                        We have already <span class="font-bold">onboarded 5 to 6 brands</span> for collaboration, with many more in the pipeline, validating our compelling concept for brand partners.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="investment" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">The Ask: Fueling Our Hyper-Growth</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+                        We are seeking strategic funding to accelerate our development, expand our reach, and solidify Aurameter's position as the leading social platform for Gen Z. The total ask of ₹30 Lakhs will be deployed over two quarters, with the breakdown as follows.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="bg-violet-600 text-white p-10 rounded-2xl text-center shadow-2xl">
+                        <p class="text-lg opacity-80">Funding Request</p>
+                        <p class="text-6xl font-extrabold my-2">₹30 Lakhs</p>
+                        <p class="text-xl opacity-80">To be deployed strategically over 2 Quarters</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Strategic Fund Allocation</h3>
+                        <p class="text-gray-600 mb-6">
+                            Our funding will be meticulously allocated across critical areas to ensure maximum impact on product innovation, team scaling, and aggressive market penetration.
+                        </p>
+                        <div class="chart-container h-80 md:h-96">
+                            <canvas id="fundingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-16 max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Detailed Fund Allocation Breakdown</h3>
+                    <p class="text-gray-600 mb-6 text-center">This table provides the exact monetary values for each allocation category, based on the percentages shown in the chart above.</p>
+                    <div class="overflow-x-auto rounded-lg shadow-lg border border-gray-200">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-violet-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-violet-700 uppercase tracking-wider">
+                                        Category
+                                    </th>
+                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-violet-700 uppercase tracking-wider">
+                                        Percentage
+                                    </th>
+                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-violet-700 uppercase tracking-wider">
+                                        Amount
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">System (Development & AI)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                        40%
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                        ₹12,00,000
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Team (Hiring & Salaries)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                        25%
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                        ₹7,50,000
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Marketing (Campaigns & Influencers)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                        25%
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                        ₹7,50,000
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900">Growth (Contests & Rewards)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                        10%
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-500">
+                                        ₹3,00,000
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 bg-violet-100 font-bold">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                        Total
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                                        100%
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm text-gray-900">
+                                        ₹30,00,000
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Our Vision & The Driving Force: Meet Our Team</h2>
+                <p class="text-lg text-gray-600 mt-4 max-w-4xl mx-auto mb-12">
+                    Our long-term vision is to make social intelligence the new social currency and build India's largest social dataset,. spearheaded by a complementary founding team with proven expertise.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-12">
+                    <div class="text-center bg-white p-8 rounded-xl shadow-lg border border-gray-200 persona-card">
+                        <div class="w-32 h-32 rounded-full bg-violet-100 mx-auto mb-4 flex items-center justify-center text-5xl text-violet-700">📈</div>
+                        <h4 class="text-xl font-bold">Ankit Bhati</h4>
+                        <p class="text-violet-600 font-semibold">Co-Founder, Business & Growth/Tech Strategist </p>
+                        <p class="text-gray-600 max-w-xs mx-auto mt-2 text-sm">
+                            An IIITV Sophomore , Hackathon Winner and SSOS Contributor. Ankit drives  market penetration among Gen Z , students, user acquisition, and monetization strategies
+                        </p>
+                    </div>
+                    <div class="text-center bg-white p-8 rounded-xl shadow-lg border border-gray-200 persona-card">
+                        <div class="w-32 h-32 rounded-full bg-violet-100 mx-auto mb-4 flex items-center justify-center text-5xl text-violet-700">👨‍💻</div>
+                        <h4 class="text-xl font-bold">Nikhil Jha</h4>
+                        <p class="text-violet-600 font-semibold">Co-Founder,Tech & AI Lead </p>
+                        <p class="text-gray-600 max-w-xs mx-auto mt-2 text-sm">
+                            An Ex-Accenture professional who founded JustScroll and scaled Memesta services with 19+ clients. Nikhil brings deep technical prowess in App and tech.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <h3 class="text-2xl font-bold"><span class="text-violet-400">Aura</span>meter</h3>
+            <p class="mt-2 mb-4 text-gray-300">The Future of Social Intelligence.</p>
+            <p class="text-sm text-gray-400">&copy; 2025 Aurameter. All Rights Reserved.</p>
+            <p class="text-sm text-gray-500 mt-1">Contact: ankitbhati.iiitv@gmail.com | +91 9023286530</p>
+            <p class="text-sm text-gray-500">Website: www.aurameter.in | Location: Surat, Gujarat</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const navLinks = document.querySelectorAll('#mobile-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const animatedCounters = document.querySelectorAll('.animated-counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        let current = 0;
+                        const duration = 1500; // milliseconds
+                        const start = performance.now();
+
+                        const updateCounter = (timestamp) => {
+                            const progress = (timestamp - start) / duration;
+                            if (progress < 1) {
+                                current = target * progress;
+                                counter.innerText = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        requestAnimationFrame(updateCounter);
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            animatedCounters.forEach(counter => {
+                observer.observe(counter);
+            });
+            
+            const createChart = (ctx, config) => {
+                new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            new Chart(ctx, config);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 }).observe(ctx);
+            };
+
+            const competitorCtx = document.getElementById('competitorChart');
+            if(competitorCtx) {
+                const competitorConfig = {
+                    type: 'bar',
+                    data: {
+                        labels: ['Authenticity', 'AI Emotion Support', 'Gamification', 'Social Connection'],
+                        datasets: [
+                            {
+                                label: 'Aurameter',
+                                data: [1, 1, 1, 1],
+                                backgroundColor: 'rgba(109, 40, 217, 0.8)', /* Violet-700 */
+                                borderColor: 'rgba(109, 40, 217, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'BeReal',
+                                data: [1, 0, 0, 1],
+                                backgroundColor: 'rgba(167, 139, 250, 0.6)', /* Violet-400 */
+                                borderColor: 'rgba(167, 139, 250, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Wysa',
+                                data: [0, 1, 0, 0],
+                                backgroundColor: 'rgba(209, 213, 219, 0.6)', /* Gray-300 */
+                                borderColor: 'rgba(209, 213, 219, 1)',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Slick',
+                                data: [0, 0, 0, 1],
+                                backgroundColor: 'rgba(156, 163, 175, 0.6)', /* Gray-400 */
+                                borderColor: 'rgba(156, 163, 175, 1)',
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y', // Make bars horizontal for better readability
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 1,
+                                ticks: {
+                                    display: false // Hide numerical ticks
+                                },
+                                grid: {
+                                    display: false // Hide grid lines
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    display: false // Hide grid lines
+                                }
+                            }
+                        },
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Feature Comparison: Aurameter vs. Competitors',
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                },
+                                color: '#1F2937'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataset.label + ': ' + (context.raw === 1 ? 'Yes' : 'No');
+                                    }
+                                }
+                            },
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: {
+                                        size: 12
+                                    },
+                                    color: '#374151'
+                                }
+                            }
+                        }
+                    }
+                };
+                createChart(competitorCtx, competitorConfig);
+            }
+
+            const growthCtx = document.getElementById('growthChart');
+            if(growthCtx) {
+                const growthConfig = {
+                    type: 'line',
+                    data: {
+                        labels: ['Launch (Oct)', '3 Months', 'Year End'],
+                        datasets: [{
+                            label: 'Projected Users',
+                            data: [0, 10000, 250000],
+                            fill: true,
+                            borderColor: 'rgb(109, 40, 217)', /* Violet-700 */
+                            backgroundColor: 'rgba(109, 40, 217, 0.1)',
+                            tension: 0.4,
+                            pointBackgroundColor: 'rgb(109, 40, 217)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgb(109, 40, 217)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        if (value >= 1000000) {
+                                            return (value / 1000000) + 'M';
+                                        } else if (value >= 1000) {
+                                            return (value / 1000) + 'K';
+                                        }
+                                        return value;
+                                    },
+                                    color: '#374151'
+                                },
+                                grid: {
+                                    color: '#E5E7EB'
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    color: '#374151'
+                                },
+                                grid: {
+                                    color: '#E5E7EB'
+                                }
+                            }
+                        },
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'User Acquisition Targets (October Launch)',
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                },
+                                color: '#1F2937'
+                            },
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            label += context.parsed.y.toLocaleString() + ' Users';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                };
+                createChart(growthCtx, growthConfig);
+            }
+
+            const fundingCtx = document.getElementById('fundingChart');
+            if(fundingCtx) {
+                const fundingConfig = {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['System', 'Team', 'Marketing', 'Growth'],
+                        datasets: [{
+                            label: 'Funding Allocation',
+                            data: [40, 25, 25, 10], // Percentages from pitch deck
+                            backgroundColor: [
+                                'rgba(109, 40, 217, 0.8)', /* Violet-700 */
+                                'rgba(139, 92, 246, 0.8)', /* Violet-500 */
+                                'rgba(167, 139, 250, 0.8)', /* Violet-400 */
+                                'rgba(196, 181, 253, 0.8)'  /* Violet-300 */
+                            ],
+                            borderColor: [
+                                'rgba(109, 40, 217, 1)',
+                                'rgba(139, 92, 246, 1)',
+                                'rgba(167, 139, 250, 1)',
+                                'rgba(196, 181, 253, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    font: {
+                                        size: 12
+                                    },
+                                    color: '#374151'
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: '₹30 Lakhs Fund Allocation Breakdown',
+                                font: {
+                                    size: 16,
+                                    weight: 'bold'
+                                },
+                                color: '#1F2937'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed !== null) {
+                                            label += context.parsed + '%';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                };
+                createChart(fundingCtx, fundingConfig);
+            }
+        });
+    </script>
+</body>
+</html>
